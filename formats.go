@@ -59,6 +59,9 @@ const (
 	// ResetStrike resets strikethrough formatting.
 	ResetStrike = CSI + "29m"
 
+	// ResetFg resets foreground color to default of the terminal.
+	ResetFg = CSI + "39m"
+
 	// ResetFramed resets framed formatting.
 	ResetFramed = CSI + "54m"
 
