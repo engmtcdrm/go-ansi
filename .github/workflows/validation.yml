@@ -29,7 +29,7 @@ jobs:
       pull-requests: write
     with:
       os_matrix: '["ubuntu-latest"]'
-      go_version: 1.26.4
+      go_version: 1.27.5
       base_ref: ${{ github.event.pull_request.base.sha || github.event.before }}
       head_ref: ${{ github.sha }}
       gate: true
