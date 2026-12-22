@@ -10,6 +10,9 @@ on:
       - "*" # Ignore all tags
 
 jobs:
+  validate-pr-title-and-commits:
+    name: Validate PR Title and Commit Messages
+    uses: ./.github/workflows/conventional-pr-commit-action.yml
   linter:
     name: Run Linter
     uses: ./.github/workflows/linter.yml
