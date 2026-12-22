@@ -3,10 +3,10 @@
 # ansi
 
 ```go
-import "github.com/engmtcdrm/go-ansi"
+import "github.com/engmtcdrm/go-ansi/v2"
 ```
 
-Package ansi provides functions for creating ANSI escape sequences and determining their lengths.
+Package ansi provides functions for creating ANSI escape sequences, stripping them from strings, and determining their lengths.
 
 ## Index
 
@@ -40,22 +40,41 @@ Package ansi provides functions for creating ANSI escape sequences and determini
 
 ```go
 const (
-    Escape = "\x1b"       // ANSI escape character.
-    CSI    = Escape + "[" // ANSI control sequence introducer.
+    // Escape is the ANSI escape character.
+    Escape = "\x1b"
+
+    // CSI is the ANSI control sequence introducer.
+    CSI = Escape + "["
 )
 ```
 
-<a name="ClearFromCursorToEndScreen"></a>
+<a name="ClearFromCursorToEndScreen"></a>Clear and cursor control.
 
 ```go
 const (
-    ClearFromCursorToEndScreen   = CSI + "0J"             // Clears from the cursor to the end of the screen.
-    ClearFromCursorToBeginScreen = CSI + "1J"             // Clears from the cursor to the beginning of the screen.
-    ClearScreen                  = CSI + "2J"             // Clear the entire screen.
-    ClearToEnd                   = CSI + "K"              // Clear from the cursor to the end of the row (line).
-    ClearToBegin                 = CSI + "1K"             // Clear from the cursor to the beginning of the row (line).
-    ClearLine                    = CSI + "2K"             // Clear the entire row (line).
-    ClearLineReset               = ClearLine + CSI + "1G" // Clear the entire row (line) and move the cursor to the start of the row (line).
+    // ClearFromCursorToEndScreen clears from the cursor to the end of the
+    // screen.
+    ClearFromCursorToEndScreen = CSI + "0J"
+
+    // ClearFromCursorToBeginScreen clears from the cursor to the beginning of
+    // the screen.
+    ClearFromCursorToBeginScreen = CSI + "1J"
+
+    // ClearScreen clears the entire screen.
+    ClearScreen = CSI + "2J"
+
+    // ClearToEnd clears from the cursor to the end of the row (line).
+    ClearToEnd = CSI + "K"
+
+    // ClearToBegin clears from the cursor to the beginning of the row (line).
+    ClearToBegin = CSI + "1K"
+
+    // ClearLine clears the entire row (line).
+    ClearLine = CSI + "2K"
+
+    // ClearLineReset clears the entire row (line) and move the cursor to the
+    // start of the row (line).
+    ClearLineReset = ClearLine + CSI + "1G"
 )
 ```
 
@@ -82,66 +101,123 @@ const (
 )
 ```
 
-<a name="Black"></a>
+<a name="Black"></a>Foreground colors.
 
 ```go
 const (
-    Black   = CSI + "30m" // Black foreground color.
-    Red     = CSI + "31m" // Red foreground color.
-    Green   = CSI + "32m" // Green foreground color.
-    Yellow  = CSI + "33m" // Yellow foreground color.
-    Blue    = CSI + "34m" // Blue foreground color.
-    Magenta = CSI + "35m" // Magenta foreground color.
-    Cyan    = CSI + "36m" // Cyan foreground color.
-    White   = CSI + "37m" // White foreground color.
-    Default = CSI + "39m" // Default foreground color.
+    // Black applies black foreground color.
+    Black = CSI + "30m"
+
+    // Red applies red foreground color.
+    Red = CSI + "31m"
+
+    // Green applies green foreground color.
+    Green = CSI + "32m"
+
+    // Yellow applies yellow foreground color.
+    Yellow = CSI + "33m"
+
+    // Blue applies blue foreground color.
+    Blue = CSI + "34m"
+
+    // Magenta applies magenta foreground color.
+    Magenta = CSI + "35m"
+
+    // Cyan applies cyan foreground color.
+    Cyan = CSI + "36m"
+
+    // White applies white foreground color.
+    White = CSI + "37m"
 )
 ```
 
-<a name="BlackBg"></a>
+<a name="BlackBg"></a>Background colors.
 
 ```go
 const (
-    BlackBg   = CSI + "40m" // Black background color.
-    RedBg     = CSI + "41m" // Red background color.
-    GreenBg   = CSI + "42m" // Green background color.
-    YellowBg  = CSI + "43m" // Yellow background color.
-    BlueBg    = CSI + "44m" // Blue background color.
-    MagentaBg = CSI + "45m" // Magenta background color.
-    CyanBg    = CSI + "46m" // Cyan background color.
-    WhiteBg   = CSI + "47m" // White background color.
-    DefaultBg = CSI + "49m" // Default background color.
+    // BlackBg applies black background color.
+    BlackBg = CSI + "40m"
+
+    // RedBg applies red background color.
+    RedBg = CSI + "41m"
+
+    // GreenBg applies green background color.
+    GreenBg = CSI + "42m"
+
+    // YellowBg applies yellow background color.
+    YellowBg = CSI + "43m"
+
+    // BlueBg applies blue background color.
+    BlueBg = CSI + "44m"
+
+    // MagentaBg applies magenta background color.
+    MagentaBg = CSI + "45m"
+
+    // CyanBg applies cyan background color.
+    CyanBg = CSI + "46m"
+
+    // WhiteBg applies white background color.
+    WhiteBg = CSI + "47m"
 )
 ```
 
-<a name="IntenseBlack"></a>
+<a name="IntenseBlack"></a>Intense foreground colors.
 
 ```go
 const (
-    IntenseBlack   = CSI + "90m" // Intense Black foreground color.
-    IntenseRed     = CSI + "91m" // Intense Red foreground color.
-    IntenseGreen   = CSI + "92m" // Intense Green foreground color.
-    IntenseYellow  = CSI + "93m" // Intense Yellow foreground color.
-    IntenseBlue    = CSI + "94m" // Intense Blue foreground color.
-    IntenseMagenta = CSI + "95m" // Intense Magenta foreground color.
-    IntenseCyan    = CSI + "96m" // Intense Cyan foreground color.
-    IntenseWhite   = CSI + "97m" // Intense White foreground color.
+    // IntenseBlack applies intense black foreground color.
+    IntenseBlack = CSI + "90m"
 
+    // IntenseRed applies intense red foreground color.
+    IntenseRed = CSI + "91m"
+
+    // IntenseGreen applies intense green foreground color.
+    IntenseGreen = CSI + "92m"
+
+    // IntenseYellow applies intense yellow foreground color.
+    IntenseYellow = CSI + "93m"
+
+    // IntenseBlue applies intense blue foreground color.
+    IntenseBlue = CSI + "94m"
+
+    // IntenseMagenta applies intense magenta foreground color.
+    IntenseMagenta = CSI + "95m"
+
+    // IntenseCyan applies intense cyan foreground color.
+    IntenseCyan = CSI + "96m"
+
+    // IntenseWhite applies intense white foreground color.
+    IntenseWhite = CSI + "97m"
 )
 ```
 
-<a name="IntenseBlackBg"></a>
+<a name="IntenseBlackBg"></a>Intense background colors.
 
 ```go
 const (
-    IntenseBlackBg   = CSI + "100m" // Intense Black background color.
-    IntenseRedBg     = CSI + "101m" // Intense Red background color.
-    IntenseGreenBg   = CSI + "102m" // Intense Green background color.
-    IntenseYellowBg  = CSI + "103m" // Intense Yellow background color.
-    IntenseBlueBg    = CSI + "104m" // Intense Blue background color.
-    IntenseMagentaBg = CSI + "105m" // Intense Magenta background color.
-    IntenseCyanBg    = CSI + "106m" // Intense Cyan background color.
-    IntenseWhiteBg   = CSI + "107m" // Intense White background color.
+    // IntenseBlackBg applies intense black background color.
+    IntenseBlackBg = CSI + "100m"
+
+    // IntenseRedBg applies intense red background color.
+    IntenseRedBg = CSI + "101m"
+
+    // IntenseGreenBg applies intense green background color.
+    IntenseGreenBg = CSI + "102m"
+
+    // IntenseYellowBg applies intense yellow background color.
+    IntenseYellowBg = CSI + "103m"
+
+    // IntenseBlueBg applies intense blue background color.
+    IntenseBlueBg = CSI + "104m"
+
+    // IntenseMagentaBg applies intense magenta background color.
+    IntenseMagentaBg = CSI + "105m"
+
+    // IntenseCyanBg applies intense cyan background color.
+    IntenseCyanBg = CSI + "106m"
+
+    // IntenseWhiteBg applies intense white background color.
+    IntenseWhiteBg = CSI + "107m"
 )
 ```
 
@@ -149,43 +225,113 @@ const (
 
 ```go
 const (
-    SaveCursorPos    = Escape + "7" // Save the cursor position.
-    RestoreCursorPos = Escape + "8" // Restore the cursor position.
-    HideCursor       = CSI + "?25l" // Hide the cursor.
-    ShowCursor       = CSI + "?25h" // Show the cursor.
+    // SaveCursorPos saves the cursor position.
+    SaveCursorPos = Escape + "7"
+
+    // RestoreCursorPos restores the cursor position.
+    RestoreCursorPos = Escape + "8"
+
+    // HideCursor hides the cursor.
+    HideCursor = CSI + "?25l"
+
+    // ShowCursor shows the cursor.
+    ShowCursor = CSI + "?25h"
 )
 ```
 
-<a name="Reset"></a>
+<a name="Bold"></a>Style formatting.
 
 ```go
 const (
-    Reset           = CSI + "0m"  // Reset all formatting.
-    Bold            = CSI + "1m"  // Bold or increased intensity.
-    Dim             = CSI + "2m"  // Dim, decreased intensity, or dim.
-    Italic          = CSI + "3m"  // Italicized text.
-    Underline       = CSI + "4m"  // Underlined text.
-    SlowBlink       = CSI + "5m"  // Slow blinking text.
-    RapidBlink      = CSI + "6m"  // Rapid blinking text.
-    Reverse         = CSI + "7m"  // Reversed colors. Not widely supported.
-    Hide            = CSI + "8m"  // Hide text. Not widely supported.
-    Strike          = CSI + "9m"  // Strikethrough text.
-    DoubleUnderline = CSI + "21m" // Double underlined text.
+    // Bold applies bold or increased intensity formatting.
+    Bold = CSI + "1m"
 
-    ResetIntensity = CSI + "22m" // Reset bold or faint.
-    ResetItalic    = CSI + "23m" // Reset italic.
-    ResetUnderline = CSI + "24m" // Reset underline.
-    ResetBlink     = CSI + "25m" // Reset blink.
-    ResetReverse   = CSI + "27m" // Reset reverse.
-    ResetHide      = CSI + "28m" // Reset hide.
-    ResetStrike    = CSI + "29m" // Reset strikethrough.
+    // Dim applies dim, decreased intensity, or dim formatting.
+    Dim = CSI + "2m"
 
-    Framed         = CSI + "51m" // Framed text.
-    Encircled      = CSI + "52m" // Encircled text.
-    Overlined      = CSI + "53m" // Overlined text.
-    ResetFramed    = CSI + "54m" // Reset framed and encircled.
-    ResetOverlined = CSI + "55m" // Reset overlined.
-    IdeogramRight  = CSI + "73m" // Ideogram right underline.
+    // Italic applies italicized text formatting.
+    Italic = CSI + "3m"
+
+    // Underline applies underlined text formatting.
+    Underline = CSI + "4m"
+
+    // SlowBlink applies slow blinking text formatting.
+    SlowBlink = CSI + "5m"
+
+    // RapidBlink applies rapid blinking text formatting.
+    RapidBlink = CSI + "6m"
+
+    // Reverse applies reversed colors formatting. Not widely supported.
+    Reverse = CSI + "7m"
+
+    // Hide applies hide text formatting. Not widely supported.
+    Hide = CSI + "8m"
+
+    // Strike applies strikethrough text formatting.
+    Strike = CSI + "9m"
+
+    // DoubleUnderline applies double underlined text formatting.
+    DoubleUnderline = CSI + "21m"
+)
+```
+
+<a name="Reset"></a>Reset formatting.
+
+```go
+const (
+    // Reset applies reset all formatting.
+    Reset = CSI + "0m"
+
+    // ResetIntensity resets bold or faint formatting.
+    ResetIntensity = CSI + "22m"
+
+    // ResetItalic resets italic formatting.
+    ResetItalic = CSI + "23m"
+
+    // ResetUnderline resets underline formatting.
+    ResetUnderline = CSI + "24m"
+
+    // ResetBlink resets blink formatting.
+    ResetBlink = CSI + "25m"
+
+    // ResetReverse resets reverse formatting.
+    ResetReverse = CSI + "27m"
+
+    // ResetHide resets hide formatting.
+    ResetHide = CSI + "28m"
+
+    // ResetStrike resets strikethrough formatting.
+    ResetStrike = CSI + "29m"
+
+    // ResetFg resets foreground color to default of the terminal.
+    ResetFg = CSI + "39m"
+
+    // ResetBg resets background color to default of the terminal.
+    ResetBg = CSI + "49m"
+
+    // ResetFramed resets framed formatting.
+    ResetFramed = CSI + "54m"
+
+    // ResetOverlined resets overlined formatting.
+    ResetOverlined = CSI + "55m"
+)
+```
+
+<a name="Framed"></a>Additional text formatting.
+
+```go
+const (
+    // Framed applies framed text formatting.
+    Framed = CSI + "51m"
+
+    // Encircled applies encircled text formatting.
+    Encircled = CSI + "52m"
+
+    // Overlined applies overlined text formatting.
+    Overlined = CSI + "53m"
+
+    // IdeogramRight applies right underline formatting.
+    IdeogramRight = CSI + "73m"
 )
 ```
 
@@ -195,10 +341,17 @@ const (
 
 ```go
 var (
-    CursorTopLeft      = CursorPosition(1, 1)        // Move the cursor to the top left corner of screen.
-    CursorLineBegin    = CursorHorizontalAbsolute(1) // Move the cursor to beginning of the row (line).
-    CursorNextLine     = CursorNextLineN(1)          // Move cursor down one row (line).
-    CursorPreviousLine = CursorPreviousLineN(1)      // Move cursor up one row (line).
+    // CursorTopLeft moves the cursor to the top left corner of screen.
+    CursorTopLeft = CursorPosition(1, 1)
+
+    // CursorLineBegin moves the cursor to beginning of the row (line).
+    CursorLineBegin = CursorHorizontalAbsolute(1)
+
+    // CursorNextLine moves the cursor down one row (line).
+    CursorNextLine = CursorNextLineN(1)
+
+    // CursorPreviousLine moves the cursor up one row (line).
+    CursorPreviousLine = CursorPreviousLineN(1)
 )
 ```
 
@@ -206,103 +359,126 @@ var (
 
 ```go
 var (
-    ScrollUp1   = ScrollUp(1)   // Scroll the screen up one row (line).
-    ScrollDown1 = ScrollDown(1) // Scroll the screen down one row (line).
+    // ScrollUp1 scrolls the screen up one row (line).
+    ScrollUp1 = ScrollUp(1)
+
+    // ScrollDown1 scrolls the screen down one row (line).
+    ScrollDown1 = ScrollDown(1)
 )
 ```
 
 <a name="Background24Bit"></a>
-## func [Background24Bit](<https://github.com/engmtcdrm/go-ansi/blob/main/colors.go#L112>)
+## func [Background24Bit](<https://github.com/engmtcdrm/go-ansi/blob/main/colors.go#L169>)
 
 ```go
 func Background24Bit(r, g, b int) string
 ```
 
-24\-bit background color r, g, b must be between 0 and 255 otherwise it will return an empty string.
+Background24Bit sets the 24\-bit background color.
+
+r, g, b must be between 0 and 255 otherwise it will return an empty string.
 
 <a name="Background8Bit"></a>
-## func [Background8Bit](<https://github.com/engmtcdrm/go-ansi/blob/main/colors.go#L92>)
+## func [Background8Bit](<https://github.com/engmtcdrm/go-ansi/blob/main/colors.go#L147>)
 
 ```go
 func Background8Bit(color int) string
 ```
 
-8\-bit background color color must be between 0 and 255 otherwise it will return an empty string.
+Background8Bit sets the 8\-bit background color.
+
+color must be between 0 and 255 otherwise it will return an empty string.
 
 <a name="CursorBackward"></a>
-## func [CursorBackward](<https://github.com/engmtcdrm/go-ansi/blob/main/cursor.go#L65>)
+## func [CursorBackward](<https://github.com/engmtcdrm/go-ansi/blob/main/cursor.go#L83>)
 
 ```go
 func CursorBackward(n int) string
 ```
 
-CursorBackward moves the cursor backward n columns. If n is less than 1, it returns an empty string.
+CursorBackward moves the cursor backward n columns.
+
+If n is less than 1, it returns an empty string.
 
 <a name="CursorDown"></a>
-## func [CursorDown](<https://github.com/engmtcdrm/go-ansi/blob/main/cursor.go#L37>)
+## func [CursorDown](<https://github.com/engmtcdrm/go-ansi/blob/main/cursor.go#L53>)
 
 ```go
 func CursorDown(n int) string
 ```
 
-CursorDown moves the cursor down n rows \(lines\). If n is less than 1, it returns an empty string.
+CursorDown moves the cursor down n rows \(lines\).
+
+If n is less than 1, it returns an empty string.
 
 <a name="CursorForward"></a>
-## func [CursorForward](<https://github.com/engmtcdrm/go-ansi/blob/main/cursor.go#L51>)
+## func [CursorForward](<https://github.com/engmtcdrm/go-ansi/blob/main/cursor.go#L68>)
 
 ```go
 func CursorForward(n int) string
 ```
 
-CursorForward moves the cursor forward n columns. If n is less than 1, it returns an empty string.
+CursorForward moves the cursor forward n columns.
+
+If n is less than 1, it returns an empty string.
 
 <a name="CursorHorizontalAbsolute"></a>
-## func [CursorHorizontalAbsolute](<https://github.com/engmtcdrm/go-ansi/blob/main/cursor.go#L107>)
+## func [CursorHorizontalAbsolute](<https://github.com/engmtcdrm/go-ansi/blob/main/cursor.go#L128>)
 
 ```go
 func CursorHorizontalAbsolute(n int) string
 ```
 
-CursorHorizontalAbsolute moves the cursor to the nth column. If n is less than 1, it returns an empty string.
+CursorHorizontalAbsolute moves the cursor to the nth column.
+
+If n is less than 1, it returns an empty string.
 
 <a name="CursorNextLineN"></a>
-## func [CursorNextLineN](<https://github.com/engmtcdrm/go-ansi/blob/main/cursor.go#L79>)
+## func [CursorNextLineN](<https://github.com/engmtcdrm/go-ansi/blob/main/cursor.go#L98>)
 
 ```go
 func CursorNextLineN(n int) string
 ```
 
-CursorNextLine moves the cursor down n rows \(lines\). If n is less than 1, it returns an empty string.
+CursorNextLineN moves the cursor down n rows \(lines\).
+
+If n is less than 1, it returns an empty string.
 
 <a name="CursorPosition"></a>
-## func [CursorPosition](<https://github.com/engmtcdrm/go-ansi/blob/main/cursor.go#L121>)
+## func [CursorPosition](<https://github.com/engmtcdrm/go-ansi/blob/main/cursor.go#L144>)
 
 ```go
 func CursorPosition(row, column int) string
 ```
 
-CursorPosition moves the cursor to the specified position of row \(line\) and column. If either row or column are less than 1, it returns an empty string.
+CursorPosition moves the cursor to the specified position of row \(line\) and column.
+
+If either row or column are less than 1, it returns an empty string.
 
 <a name="CursorPreviousLineN"></a>
-## func [CursorPreviousLineN](<https://github.com/engmtcdrm/go-ansi/blob/main/cursor.go#L93>)
+## func [CursorPreviousLineN](<https://github.com/engmtcdrm/go-ansi/blob/main/cursor.go#L113>)
 
 ```go
 func CursorPreviousLineN(n int) string
 ```
 
-CursorPreviousLine moves the cursor up n rows \(lines\). If n is less than 1, it returns an empty string.
+CursorPreviousLineN moves the cursor up n rows \(lines\).
+
+If n is less than 1, it returns an empty string.
 
 <a name="CursorUp"></a>
-## func [CursorUp](<https://github.com/engmtcdrm/go-ansi/blob/main/cursor.go#L23>)
+## func [CursorUp](<https://github.com/engmtcdrm/go-ansi/blob/main/cursor.go#L38>)
 
 ```go
 func CursorUp(n int) string
 ```
 
-CursorUp moves the cursor up n rows \(lines\). If n is less than 1, it returns an empty string.
+CursorUp moves the cursor up n rows \(lines\).
+
+If n is less than 1, it returns an empty string.
 
 <a name="EscapeLength"></a>
-## func [EscapeLength](<https://github.com/engmtcdrm/go-ansi/blob/main/length.go#L27>)
+## func [EscapeLength](<https://github.com/engmtcdrm/go-ansi/blob/main/length.go#L31>)
 
 ```go
 func EscapeLength[T ~string | ~[]byte | ~[]rune](input T) int
@@ -318,7 +494,7 @@ Recognized forms \(ECMA\-48 / ISO 6429\):
 - Two\-byte: ESC \+ Fe/Fs \(0x40\-0x7E excluding above\), or Fp \(0x30\-0x3F\), or nF \(0x20\-0x2F then final\)
 
 <a name="EscapeLength8Bit"></a>
-## func [EscapeLength8Bit](<https://github.com/engmtcdrm/go-ansi/blob/main/length8.go#L19>)
+## func [EscapeLength8Bit](<https://github.com/engmtcdrm/go-ansi/blob/main/length8.go#L20>)
 
 ```go
 func EscapeLength8Bit[T ~string | ~[]byte | ~[]rune](input T) int
@@ -334,25 +510,29 @@ Recognized forms \(ECMA\-48 / ISO 6429\):
 - Standalone C1 controls \(0x80..0x9F not listed above\): single byte
 
 <a name="Foreground24Bit"></a>
-## func [Foreground24Bit](<https://github.com/engmtcdrm/go-ansi/blob/main/colors.go#L102>)
+## func [Foreground24Bit](<https://github.com/engmtcdrm/go-ansi/blob/main/colors.go#L158>)
 
 ```go
 func Foreground24Bit(r, g, b int) string
 ```
 
-24\-bit foreground color r, g, b must be between 0 and 255 otherwise it will return an empty string.
+Foreground24Bit sets the 24\-bit foreground color.
+
+r, g, b must be between 0 and 255 otherwise it will return an empty string.
 
 <a name="Foreground8Bit"></a>
-## func [Foreground8Bit](<https://github.com/engmtcdrm/go-ansi/blob/main/colors.go#L82>)
+## func [Foreground8Bit](<https://github.com/engmtcdrm/go-ansi/blob/main/colors.go#L136>)
 
 ```go
 func Foreground8Bit(color int) string
 ```
 
-8\-bit foreground color color must be between 0 and 255 otherwise it will return an empty string.
+Foreground8Bit sets the 8\-bit foreground color.
+
+color must be between 0 and 255 otherwise it will return an empty string.
 
 <a name="ScrollDown"></a>
-## func [ScrollDown](<https://github.com/engmtcdrm/go-ansi/blob/main/scroll.go#L21>)
+## func [ScrollDown](<https://github.com/engmtcdrm/go-ansi/blob/main/scroll.go#L24>)
 
 ```go
 func ScrollDown(n int) string
@@ -361,7 +541,7 @@ func ScrollDown(n int) string
 ScrollDown scrolls the screen down n rows \(lines\). If n is less than 1, it returns an empty string.
 
 <a name="ScrollUp"></a>
-## func [ScrollUp](<https://github.com/engmtcdrm/go-ansi/blob/main/scroll.go#L12>)
+## func [ScrollUp](<https://github.com/engmtcdrm/go-ansi/blob/main/scroll.go#L15>)
 
 ```go
 func ScrollUp(n int) string
@@ -370,7 +550,7 @@ func ScrollUp(n int) string
 ScrollUp scrolls the screen up n rows \(lines\). If n is less than 1, it returns an empty string.
 
 <a name="Strip"></a>
-## func [Strip](<https://github.com/engmtcdrm/go-ansi/blob/main/ansi.go#L9>)
+## func [Strip](<https://github.com/engmtcdrm/go-ansi/blob/main/ansi.go#L12>)
 
 ```go
 func Strip[T ~string | ~[]byte](input T) T
@@ -379,7 +559,7 @@ func Strip[T ~string | ~[]byte](input T) T
 Strip removes all 7\-bit ANSI escape sequences from the input.
 
 <a name="Strip8Bit"></a>
-## func [Strip8Bit](<https://github.com/engmtcdrm/go-ansi/blob/main/ansi.go#L47>)
+## func [Strip8Bit](<https://github.com/engmtcdrm/go-ansi/blob/main/ansi.go#L50>)
 
 ```go
 func Strip8Bit[T ~string | ~[]byte](input T) T
@@ -388,7 +568,7 @@ func Strip8Bit[T ~string | ~[]byte](input T) T
 Strip8Bit removes all 8\-bit C1 ANSI escape sequences from the input.
 
 <a name="Strip8BitRunes"></a>
-## func [Strip8BitRunes](<https://github.com/engmtcdrm/go-ansi/blob/main/ansi.go#L66>)
+## func [Strip8BitRunes](<https://github.com/engmtcdrm/go-ansi/blob/main/ansi.go#L69>)
 
 ```go
 func Strip8BitRunes[T ~[]rune](input T) T
@@ -397,7 +577,7 @@ func Strip8BitRunes[T ~[]rune](input T) T
 Strip8BitRunes removes all 8\-bit C1 ANSI escape sequences from the input.
 
 <a name="StripRunes"></a>
-## func [StripRunes](<https://github.com/engmtcdrm/go-ansi/blob/main/ansi.go#L28>)
+## func [StripRunes](<https://github.com/engmtcdrm/go-ansi/blob/main/ansi.go#L31>)
 
 ```go
 func StripRunes[T ~[]rune](input T) T
