@@ -18,3 +18,18 @@ jobs:
     uses: ./.github/workflows/linter.yml
     with:
       go-version: 1.26.4
+  test:
+    name: Run Tests/Check Code Coverage
+    needs:
+      - validate-pr-title-and-commits
+      - linter
+    uses: engmtcdrm/uncloak/.github/workflows/uncloak-action.yml@v0.8.0
+    permissions:
+      contents: read
+      pull-requests: write
+    with:
+      os_matrix: '["ubuntu-latest"]'
+      go_version: 1.27.5
+      base_ref: ${{ github.event.pull_request.base.sha || github.event.before }}
+      head_ref: ${{ github.sha }}
+      gate: true
