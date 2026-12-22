@@ -1,0 +1,17 @@
+name: Run Linting and Tests
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, edited]
+  push:
+    branches:
+      - "main"
+    tags-ignore:
+      - "*" # Ignore all tags
+
+jobs:
+  linter:
+    name: Run Linter
+    uses: ./.github/workflows/linter.yml
+    with:
+      go-version: 1.26.4
