@@ -1,4 +1,4 @@
-module github.com/engmtcdrm/go-ansi
+module github.com/engmtcdrm/go-ansi/v2
 
 go 1.27.5
 
