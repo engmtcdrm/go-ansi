@@ -48,7 +48,7 @@ var strip8BitTests = []stripCase{
 // Benchmark for [Strip] function.
 func Benchmark_Strip(b *testing.B) {
 	input := "\x1b[31mHello\x1b[0m"
-	for range b.N {
+	for b.Loop() {
 		_ = Strip(input)
 	}
 }
@@ -82,7 +82,7 @@ func Test_Strip(t *testing.T) {
 // Benchmark for [StripRunes] function.
 func Benchmark_StripRunes(b *testing.B) {
 	input := []rune("\x1b[31mHello\x1b[0m")
-	for range b.N {
+	for b.Loop() {
 		_ = StripRunes(input)
 	}
 }
@@ -111,7 +111,7 @@ func Test_StripRunes(t *testing.T) {
 // Benchmark for [Strip8Bit] function.
 func Benchmark_Strip8Bit(b *testing.B) {
 	input := "\x1b[31mHello\x1b[0m"
-	for range b.N {
+	for b.Loop() {
 		_ = Strip8Bit(input)
 	}
 }
@@ -144,7 +144,7 @@ func Test_Strip8Bit(t *testing.T) {
 // Benchmark for [Strip8BitRunes] function.
 func Benchmark_Strip8BitRunes(b *testing.B) {
 	input := []rune("\x1b[31mHello\x1b[0m")
-	for range b.N {
+	for b.Loop() {
 		_ = Strip8BitRunes(input)
 	}
 }

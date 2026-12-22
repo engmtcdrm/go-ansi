@@ -3,6 +3,10 @@
 version: '3'
 
 tasks:
+  benchmark:
+    desc: Run benchmarks
+    cmds:
+      - go test -bench .
   check-build-files:
     desc: Check build files
     cmds:
