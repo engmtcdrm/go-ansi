@@ -3,8 +3,11 @@ package ansi
 import "strconv"
 
 var (
-	ScrollUp1   = ScrollUp(1)   // Scroll the screen up one row (line).
-	ScrollDown1 = ScrollDown(1) // Scroll the screen down one row (line).
+	// ScrollUp1 scrolls the screen up one row (line).
+	ScrollUp1 = ScrollUp(1)
+
+	// ScrollDown1 scrolls the screen down one row (line).
+	ScrollDown1 = ScrollDown(1)
 )
 
 // ScrollUp scrolls the screen up n rows (lines).

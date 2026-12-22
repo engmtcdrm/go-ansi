@@ -13,7 +13,8 @@ type ansiCase struct {
 }
 
 var (
-	// Test cases for [EscapeLength], [escapeLength], and [escapeLengthRune] functions.
+	// Test cases for [EscapeLength], [escapeLength], and [escapeLengthRune]
+	// functions.
 	ansiCaseTests = []ansiCase{
 		{name: "SGR reset", input: "\x1b[0m", expectedLen: 4},
 		{name: "SGR red then text", input: "\x1b[31mhello", expectedLen: 5},
@@ -91,7 +92,7 @@ func Benchmark_EscapeLength(b *testing.B) {
 			b.ReportAllocs()
 			b.ResetTimer()
 
-			for i := 0; i < b.N; i++ {
+			for range b.N {
 				_ = EscapeLength(tt.input)
 			}
 		})

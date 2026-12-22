@@ -5,20 +5,35 @@ import (
 )
 
 const (
-	SaveCursorPos    = Escape + "7" // Save the cursor position.
-	RestoreCursorPos = Escape + "8" // Restore the cursor position.
-	HideCursor       = CSI + "?25l" // Hide the cursor.
-	ShowCursor       = CSI + "?25h" // Show the cursor.
+	// SaveCursorPos saves the cursor position.
+	SaveCursorPos = Escape + "7"
+
+	// RestoreCursorPos restores the cursor position.
+	RestoreCursorPos = Escape + "8"
+
+	// HideCursor hides the cursor.
+	HideCursor = CSI + "?25l"
+
+	// ShowCursor shows the cursor.
+	ShowCursor = CSI + "?25h"
 )
 
 var (
-	CursorTopLeft      = CursorPosition(1, 1)        // Move the cursor to the top left corner of screen.
-	CursorLineBegin    = CursorHorizontalAbsolute(1) // Move the cursor to beginning of the row (line).
-	CursorNextLine     = CursorNextLineN(1)          // Move cursor down one row (line).
-	CursorPreviousLine = CursorPreviousLineN(1)      // Move cursor up one row (line).
+	// CursorTopLeft moves the cursor to the top left corner of screen.
+	CursorTopLeft = CursorPosition(1, 1)
+
+	// CursorLineBegin moves the cursor to beginning of the row (line).
+	CursorLineBegin = CursorHorizontalAbsolute(1)
+
+	// CursorNextLine moves the cursor down one row (line).
+	CursorNextLine = CursorNextLineN(1)
+
+	// CursorPreviousLine moves the cursor up one row (line).
+	CursorPreviousLine = CursorPreviousLineN(1)
 )
 
 // CursorUp moves the cursor up n rows (lines).
+//
 // If n is less than 1, it returns an empty string.
 func CursorUp(n int) string {
 	if n < 1 {
@@ -33,6 +48,7 @@ func CursorUp(n int) string {
 }
 
 // CursorDown moves the cursor down n rows (lines).
+//
 // If n is less than 1, it returns an empty string.
 func CursorDown(n int) string {
 	if n < 1 {
@@ -47,6 +63,7 @@ func CursorDown(n int) string {
 }
 
 // CursorForward moves the cursor forward n columns.
+//
 // If n is less than 1, it returns an empty string.
 func CursorForward(n int) string {
 	if n < 1 {
@@ -61,6 +78,7 @@ func CursorForward(n int) string {
 }
 
 // CursorBackward moves the cursor backward n columns.
+//
 // If n is less than 1, it returns an empty string.
 func CursorBackward(n int) string {
 	if n < 1 {
@@ -74,7 +92,8 @@ func CursorBackward(n int) string {
 	return CSI + strconv.Itoa(n) + "D"
 }
 
-// CursorNextLine moves the cursor down n rows (lines).
+// CursorNextLineN moves the cursor down n rows (lines).
+//
 // If n is less than 1, it returns an empty string.
 func CursorNextLineN(n int) string {
 	if n < 1 {
@@ -88,7 +107,8 @@ func CursorNextLineN(n int) string {
 	return CSI + strconv.Itoa(n) + "E"
 }
 
-// CursorPreviousLine moves the cursor up n rows (lines).
+// CursorPreviousLineN moves the cursor up n rows (lines).
+//
 // If n is less than 1, it returns an empty string.
 func CursorPreviousLineN(n int) string {
 	if n < 1 {
@@ -103,6 +123,7 @@ func CursorPreviousLineN(n int) string {
 }
 
 // CursorHorizontalAbsolute moves the cursor to the nth column.
+//
 // If n is less than 1, it returns an empty string.
 func CursorHorizontalAbsolute(n int) string {
 	if n < 1 {
@@ -116,7 +137,9 @@ func CursorHorizontalAbsolute(n int) string {
 	return CSI + strconv.Itoa(n) + "G"
 }
 
-// CursorPosition moves the cursor to the specified position of row (line) and column.
+// CursorPosition moves the cursor to the specified position of row (line) and
+// column.
+//
 // If either row or column are less than 1, it returns an empty string.
 func CursorPosition(row, column int) string {
 	if row < 1 || column < 1 {

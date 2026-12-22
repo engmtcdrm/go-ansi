@@ -7,10 +7,14 @@ package ansi
 // sequence at the start of input, or 0 if none.
 //
 // Recognized forms (ECMA-48 / ISO 6429):
-//   - CSI: ESC [ then parameter bytes (0x30-0x3F), intermediate (0x20-0x2F), final (0x40-0x7E)
-//   - OSC: ESC ] then payload until BEL (0x07), 7-bit ST (ESC \), CAN (0x18), or SUB (0x1A)
-//   - DCS, SOS, PM, APC: ESC P/X/^/_ then payload until 7-bit ST (ESC \), CAN, or SUB
-//   - Two-byte: ESC + Fe/Fs (0x40-0x7E excluding above), or Fp (0x30-0x3F), or nF (0x20-0x2F then final)
+//   - CSI: ESC [ then parameter bytes (0x30-0x3F), intermediate (0x20-0x2F),
+//     final (0x40-0x7E)
+//   - OSC: ESC ] then payload until BEL (0x07), 7-bit ST (ESC \), CAN (0x18),
+//     or SUB (0x1A)
+//   - DCS, SOS, PM, APC: ESC P/X/^/_ then payload until 7-bit ST (ESC \), CAN,
+//     or SUB
+//   - Two-byte: ESC + Fe/Fs (0x40-0x7E excluding above), or Fp (0x30-0x3F), or
+//     nF (0x20-0x2F then final)
 func escapeLengthRune[T ~[]rune](input T) int {
 	n := len(input)
 	if n < 2 || input[0] != escape {
@@ -66,7 +70,7 @@ func escapeLengthRune[T ~[]rune](input T) int {
 // Once an intermediate byte is seen, subsequent parameter bytes are invalid.
 func csiBodyLengthRune[T ~[]rune](input T) int {
 	seenIntermediate := false
-	for i := 0; i < len(input); i++ {
+	for i := range len(input) {
 		b := input[i]
 		if b >= 0x30 && b <= 0x3F {
 			if seenIntermediate {
@@ -129,7 +133,7 @@ func intermediateThenFinalLengthRune[T ~[]rune](input T) int {
 // Per ECMA-48, CAN (0x18) and SUB (0x1A) cancel the control string; in that
 // case they are not part of the OSC sequence length.
 func oscLengthRune[T ~[]rune](input T) int {
-	for i := 0; i < len(input); i++ {
+	for i := range len(input) {
 		b := input[i]
 		if b == bell {
 			return i + 1
@@ -159,7 +163,7 @@ func oscLengthRune[T ~[]rune](input T) int {
 // CAN (0x18) and SUB (0x1A) cancel the control string; in that case they are
 // not part of the sequence length.
 func stSequenceLengthRune[T ~[]rune](input T) int {
-	for i := 0; i < len(input); i++ {
+	for i := range len(input) {
 		if input[i] == cancel || input[i] == substitute {
 			return i
 		}
