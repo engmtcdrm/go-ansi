@@ -46,6 +46,8 @@ func Test_CursorPreviousLine(t *testing.T) {
 
 // Tests for [CursorUp] function.
 func Test_CursorUp(t *testing.T) {
+	t.Parallel()
+
 	tests := []intToStringTestCase{
 		{name: "CursorUp one", input: 1, expected: "\x1b[A"},
 		{name: "CursorUp negative", input: -1, expected: ""},
@@ -65,6 +67,8 @@ func Test_CursorUp(t *testing.T) {
 
 // Tests for [CursorDown] function.
 func Test_CursorDown(t *testing.T) {
+	t.Parallel()
+
 	tests := []intToStringTestCase{
 		{name: "CursorDown one", input: 1, expected: "\x1b[B"},
 		{name: "CursorDown negative", input: -1, expected: ""},
@@ -84,6 +88,8 @@ func Test_CursorDown(t *testing.T) {
 
 // Tests for [CursorForward] function.
 func Test_CursorForward(t *testing.T) {
+	t.Parallel()
+
 	tests := []intToStringTestCase{
 		{name: "CursorForward one", input: 1, expected: "\x1b[C"},
 		{name: "CursorForward negative", input: -1, expected: ""},
@@ -103,6 +109,8 @@ func Test_CursorForward(t *testing.T) {
 
 // Tests for [CursorBackward] function.
 func Test_CursorBackward(t *testing.T) {
+	t.Parallel()
+
 	tests := []intToStringTestCase{
 		{name: "CursorBackward one", input: 1, expected: "\x1b[D"},
 		{name: "CursorBackward negative", input: -1, expected: ""},
@@ -122,6 +130,8 @@ func Test_CursorBackward(t *testing.T) {
 
 // Tests for [CursorNextLineN] function.
 func Test_CursorNextLineN(t *testing.T) {
+	t.Parallel()
+
 	tests := []intToStringTestCase{
 		{name: "CursorNextLineN", input: 1, expected: "\x1b[E"},
 		{name: "CursorNextLineN negative", input: -1, expected: ""},
@@ -141,6 +151,8 @@ func Test_CursorNextLineN(t *testing.T) {
 
 // Tests for [CursorPreviousLineN] function.
 func Test_CursorPreviousLineN(t *testing.T) {
+	t.Parallel()
+
 	tests := []intToStringTestCase{
 		{name: "CursorPreviousLineN", input: 1, expected: "\x1b[F"},
 		{name: "CursorPreviousLineN negative", input: -1, expected: ""},
@@ -160,6 +172,8 @@ func Test_CursorPreviousLineN(t *testing.T) {
 
 // Tests for [CursorHorizontalAbsolute] function.
 func Test_CursorHorizontalAbsolute(t *testing.T) {
+	t.Parallel()
+
 	tests := []intToStringTestCase{
 		{name: "CursorHorizontalAbsolute one", input: 1, expected: "\x1b[G"},
 		{name: "CursorHorizontalAbsolute negative", input: -1, expected: ""},
@@ -179,6 +193,8 @@ func Test_CursorHorizontalAbsolute(t *testing.T) {
 
 // Tests for [CursorPosition] function.
 func Test_CursorPosition(t *testing.T) {
+	t.Parallel()
+
 	tests := []struct {
 		name        string
 		row, column int

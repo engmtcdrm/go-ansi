@@ -20,10 +20,14 @@ const (
 // sequence at the start of input, or 0 if none.
 //
 // Recognized forms (ECMA-48 / ISO 6429):
-//   - CSI: ESC [ then parameter bytes (0x30-0x3F), intermediate (0x20-0x2F), final (0x40-0x7E)
-//   - OSC: ESC ] then payload until BEL (0x07), 7-bit ST (ESC \), CAN (0x18), or SUB (0x1A)
-//   - DCS, SOS, PM, APC: ESC P/X/^/_ then payload until 7-bit ST (ESC \), CAN, or SUB
-//   - Two-byte: ESC + Fe/Fs (0x40-0x7E excluding above), or Fp (0x30-0x3F), or nF (0x20-0x2F then final)
+//   - CSI: ESC [ then parameter bytes (0x30-0x3F), intermediate (0x20-0x2F),
+//     final (0x40-0x7E)
+//   - OSC: ESC ] then payload until BEL (0x07), 7-bit ST (ESC \), CAN (0x18),
+//     or SUB (0x1A)
+//   - DCS, SOS, PM, APC: ESC P/X/^/_ then payload until 7-bit ST (ESC \), CAN,
+//     or SUB
+//   - Two-byte: ESC + Fe/Fs (0x40-0x7E excluding above), or Fp (0x30-0x3F), or
+//     nF (0x20-0x2F then final)
 func EscapeLength[T ~string | ~[]byte | ~[]rune](input T) int {
 	rv := reflect.ValueOf(input)
 	rt := rv.Type()
@@ -33,13 +37,13 @@ func EscapeLength[T ~string | ~[]byte | ~[]rune](input T) int {
 		return escapeLength(rv.String())
 	case reflect.Slice:
 		if rt.Elem().Kind() == reflect.Uint8 {
-			dst := reflect.MakeSlice(reflect.TypeOf([]byte(nil)), rv.Len(), rv.Len())
+			dst := reflect.MakeSlice(reflect.TypeFor[[]byte](), rv.Len(), rv.Len())
 			reflect.Copy(dst, rv)
 
 			return escapeLength(dst.Interface().([]byte))
 		}
 
-		dst := reflect.MakeSlice(reflect.TypeOf([]rune(nil)), rv.Len(), rv.Len())
+		dst := reflect.MakeSlice(reflect.TypeFor[[]rune](), rv.Len(), rv.Len())
 		reflect.Copy(dst, rv)
 
 		return escapeLengthRune(dst.Interface().([]rune))
@@ -52,10 +56,14 @@ func EscapeLength[T ~string | ~[]byte | ~[]rune](input T) int {
 // sequence at the start of input, or 0 if none.
 //
 // Recognized forms (ECMA-48 / ISO 6429):
-//   - CSI: ESC [ then parameter bytes (0x30-0x3F), intermediate (0x20-0x2F), final (0x40-0x7E)
-//   - OSC: ESC ] then payload until BEL (0x07), 7-bit ST (ESC \), CAN (0x18), or SUB (0x1A)
-//   - DCS, SOS, PM, APC: ESC P/X/^/_ then payload until 7-bit ST (ESC \), CAN, or SUB
-//   - Two-byte: ESC + Fe/Fs (0x40-0x7E excluding above), or Fp (0x30-0x3F), or nF (0x20-0x2F then final)
+//   - CSI: ESC [ then parameter bytes (0x30-0x3F), intermediate (0x20-0x2F),
+//     final (0x40-0x7E)
+//   - OSC: ESC ] then payload until BEL (0x07), 7-bit ST (ESC \), CAN (0x18),
+//     or SUB (0x1A)
+//   - DCS, SOS, PM, APC: ESC P/X/^/_ then payload until 7-bit ST (ESC \), CAN,
+//     or SUB
+//   - Two-byte: ESC + Fe/Fs (0x40-0x7E excluding above), or Fp (0x30-0x3F), or
+//     nF (0x20-0x2F then final)
 func escapeLength[T ~string | ~[]byte](input T) int {
 	n := len(input)
 	if n < 2 || input[0] != escape {
@@ -111,7 +119,7 @@ func escapeLength[T ~string | ~[]byte](input T) int {
 // Once an intermediate byte is seen, subsequent parameter bytes are invalid.
 func csiBodyLength[T ~string | ~[]byte](input T) int {
 	seenIntermediate := false
-	for i := 0; i < len(input); i++ {
+	for i := range len(input) {
 		b := input[i]
 		if b >= 0x30 && b <= 0x3F {
 			if seenIntermediate {
@@ -174,7 +182,7 @@ func intermediateThenFinalLength[T ~string | ~[]byte](input T) int {
 // Per ECMA-48, CAN (0x18) and SUB (0x1A) cancel the control string; in that
 // case they are not part of the OSC sequence length.
 func oscLength[T ~string | ~[]byte](input T) int {
-	for i := 0; i < len(input); i++ {
+	for i := range len(input) {
 		b := input[i]
 		if b == bell {
 			return i + 1
@@ -204,7 +212,7 @@ func oscLength[T ~string | ~[]byte](input T) int {
 // CAN (0x18) and SUB (0x1A) cancel the control string; in that case they are
 // not part of the sequence length.
 func stSequenceLength[T ~string | ~[]byte](input T) int {
-	for i := 0; i < len(input); i++ {
+	for i := range len(input) {
 		if input[i] == cancel || input[i] == substitute {
 			return i
 		}

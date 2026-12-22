@@ -6,7 +6,8 @@ import (
 	"github.com/stretchr/testify/require"
 )
 
-// Tests for [ScrollUp1] and [ScrollDown1] to ensure they are correctly defined as derived constants.
+// Tests for [ScrollUp1] and [ScrollDown1] to ensure they are correctly defined
+// as derived constants.
 func Test_ScrollDerivedConstants(t *testing.T) {
 	t.Parallel()
 
