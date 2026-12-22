@@ -47,9 +47,6 @@ const (
 
 	// White applies white foreground color.
 	White = CSI + "37m"
-
-	// Default applies default foreground color.
-	Default = CSI + "39m"
 )
 
 // Background colors.
@@ -77,9 +74,6 @@ const (
 
 	// WhiteBg applies white background color.
 	WhiteBg = CSI + "47m"
-
-	// DefaultBg applies default background color.
-	DefaultBg = CSI + "49m"
 )
 
 // Intense foreground colors.
