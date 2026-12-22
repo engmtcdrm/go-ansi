@@ -62,6 +62,9 @@ const (
 	// ResetFg resets foreground color to default of the terminal.
 	ResetFg = CSI + "39m"
 
+	// ResetBg resets background color to default of the terminal.
+	ResetBg = CSI + "49m"
+
 	// ResetFramed resets framed formatting.
 	ResetFramed = CSI + "54m"
 
