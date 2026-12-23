@@ -1,6 +1,7 @@
 module github.com/engmtcdrm/go-ansi/v2
 
-go 1.27.5
+// This should match the minimum supported version
+go 1.24
 
 require github.com/stretchr/testify v1.12.1
 
