@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- **BREAKING:** Renamed `Default` to `ResetFg` for easier understanding. ([#14](https://github.com/engmtcdrm/go-ansi/pull/14))
+- **BREAKING:** Renamed `DefaultBg` to `ResetBg` for easier understanding. ([#14](https://github.com/engmtcdrm/go-ansi/pull/14))
+
 ## [v1.1.0] - 2026-07-05
 
 ### Added

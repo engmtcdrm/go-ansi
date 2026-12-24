@@ -48,7 +48,7 @@ var strip8BitTests = []stripCase{
 // Benchmark for [Strip] function.
 func Benchmark_Strip(b *testing.B) {
 	input := "\x1b[31mHello\x1b[0m"
-	for i := 0; i < b.N; i++ {
+	for b.Loop() {
 		_ = Strip(input)
 	}
 }
@@ -82,7 +82,7 @@ func Test_Strip(t *testing.T) {
 // Benchmark for [StripRunes] function.
 func Benchmark_StripRunes(b *testing.B) {
 	input := []rune("\x1b[31mHello\x1b[0m")
-	for i := 0; i < b.N; i++ {
+	for b.Loop() {
 		_ = StripRunes(input)
 	}
 }
@@ -96,7 +96,6 @@ func Test_StripRunes(t *testing.T) {
 	copy(tests, stripTests)
 
 	for _, tt := range tests {
-
 		t.Run(tt.name, func(t *testing.T) {
 			t.Parallel()
 
@@ -112,7 +111,7 @@ func Test_StripRunes(t *testing.T) {
 // Benchmark for [Strip8Bit] function.
 func Benchmark_Strip8Bit(b *testing.B) {
 	input := "\x1b[31mHello\x1b[0m"
-	for i := 0; i < b.N; i++ {
+	for b.Loop() {
 		_ = Strip8Bit(input)
 	}
 }
@@ -145,7 +144,7 @@ func Test_Strip8Bit(t *testing.T) {
 // Benchmark for [Strip8BitRunes] function.
 func Benchmark_Strip8BitRunes(b *testing.B) {
 	input := []rune("\x1b[31mHello\x1b[0m")
-	for i := 0; i < b.N; i++ {
+	for b.Loop() {
 		_ = Strip8BitRunes(input)
 	}
 }
@@ -173,6 +172,8 @@ func Test_Strip8BitRunes(t *testing.T) {
 
 // Tests for [colorInRange] function.
 func Test_colorInRange(t *testing.T) {
+	t.Parallel()
+
 	errFormat := "colorInRange(%d) returned incorrect result"
 	tests := []struct {
 		name     string

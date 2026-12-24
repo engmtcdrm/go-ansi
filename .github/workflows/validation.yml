@@ -1,0 +1,35 @@
+name: Run Linting and Tests
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, edited]
+  push:
+    branches:
+      - "main"
+    tags-ignore:
+      - "*" # Ignore all tags
+
+jobs:
+  validate-pr-title-and-commits:
+    name: Validate PR Title and Commit Messages
+    uses: ./.github/workflows/conventional-pr-commit-action.yml
+  linter:
+    name: Run Linter
+    uses: ./.github/workflows/linter.yml
+    with:
+      go-version: 1.24
+  test:
+    name: Run Tests/Check Code Coverage
+    needs:
+      - validate-pr-title-and-commits
+      - linter
+    uses: engmtcdrm/uncloak/.github/workflows/uncloak-action.yml@v0.8.0
+    permissions:
+      contents: read
+      pull-requests: write
+    with:
+      os_matrix: '["ubuntu-latest"]'
+      go_version: 1.27.5
+      base_ref: ${{ github.event.pull_request.base.sha || github.event.before }}
+      head_ref: ${{ github.sha }}
+      gate: true

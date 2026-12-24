@@ -1,8 +1,11 @@
 package ansi
 
 const (
-	Escape = "\x1b"       // ANSI escape character.
-	CSI    = Escape + "[" // ANSI control sequence introducer.
+	// Escape is the ANSI escape character.
+	Escape = "\x1b"
+
+	// CSI is the ANSI control sequence introducer.
+	CSI = Escape + "["
 )
 
 // Strip removes all 7-bit ANSI escape sequences from the input.

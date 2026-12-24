@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=https://taskfile.dev/schema.json
+
+version: '3'
+
+tasks:
+  benchmark:
+    desc: Run benchmarks
+    cmds:
+      - go test -bench .
+  check-build-files:
+    desc: Check build files
+    cmds:
+      - go list -f '{{`{{.GoFiles}}`}}' .
+  lint:
+    desc: Run linters
+    cmds:
+      - golangci-lint run --timeout 5m
+  lint-test:
+    desc: Run linters and tests
+    cmds:
+      - golangci-lint run --timeout 5m
+      - go test -timeout 30s .
+  test:
+    desc: Run tests
+    cmds:
+      - go test -timeout 30s .
+  test-cover:
+    desc: Run tests with coverage
+    cmds:
+      - go test -timeout 30s -coverprofile=coverage.out
+      - go tool cover -html=coverage.out -o coverage.html
+      - rm coverage.out
+    silent: true
+  test-v:
+    desc: Run tests with verbose output
+    cmds:
+      - go test -timeout 30s . -v
+  upgrade-packages:
+    desc: Upgrade Go module dependencies to their latest versions
+    cmds:
+      - go get -u -t ./...
+      - go mod tidy

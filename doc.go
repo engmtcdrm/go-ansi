@@ -1,3 +1,3 @@
-// Package ansi provides functions for creating ANSI escape sequences and
-// determining their lengths.
+// Package ansi provides functions for creating ANSI escape sequences, stripping
+// them from strings, and determining their lengths.
 package ansi

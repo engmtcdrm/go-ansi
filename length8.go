@@ -14,30 +14,28 @@ import "reflect"
 // Recognized forms (ECMA-48 / ISO 6429):
 //   - C1 CSI (0x9B) body as parameter/intermediate/final bytes
 //   - C1 OSC (0x9D) body terminated by BEL, C1 ST, CAN, or SUB
-//   - C1 DCS/SOS/PM/APC (0x90/0x98/0x9E/0x9F) body terminated by C1 ST, CAN, or SUB
+//   - C1 DCS/SOS/PM/APC (0x90/0x98/0x9E/0x9F) body terminated by C1 ST, CAN, or
+//     SUB
 //   - Standalone C1 controls (0x80..0x9F not listed above): single byte
 func EscapeLength8Bit[T ~string | ~[]byte | ~[]rune](input T) int {
 	rv := reflect.ValueOf(input)
 	rt := rv.Type()
 
-	switch rt.Kind() {
-	case reflect.String:
+	if rt.Kind() == reflect.String {
 		return escapeLength8Bit(rv.String())
-	case reflect.Slice:
-		if rt.Elem().Kind() == reflect.Uint8 {
-			dst := reflect.MakeSlice(reflect.TypeOf([]byte(nil)), rv.Len(), rv.Len())
-			reflect.Copy(dst, rv)
+	}
 
-			return escapeLength8Bit(dst.Interface().([]byte))
-		}
-
-		dst := reflect.MakeSlice(reflect.TypeOf([]rune(nil)), rv.Len(), rv.Len())
+	if rt.Elem().Kind() == reflect.Uint8 {
+		dst := reflect.MakeSlice(reflect.TypeFor[[]byte](), rv.Len(), rv.Len())
 		reflect.Copy(dst, rv)
 
-		return escapeLength8BitRune(dst.Interface().([]rune))
-	default:
-		return 0
+		return escapeLength8Bit(dst.Interface().([]byte))
 	}
+
+	dst := reflect.MakeSlice(reflect.TypeFor[[]rune](), rv.Len(), rv.Len())
+	reflect.Copy(dst, rv)
+
+	return escapeLength8BitRune(dst.Interface().([]rune))
 }
 
 // escapeLength8Bit returns the byte length of a valid 8-bit C1 ANSI
@@ -46,7 +44,8 @@ func EscapeLength8Bit[T ~string | ~[]byte | ~[]rune](input T) int {
 // Recognized forms (ECMA-48 / ISO 6429):
 //   - C1 CSI (0x9B) body as parameter/intermediate/final bytes
 //   - C1 OSC (0x9D) body terminated by BEL, C1 ST, CAN, or SUB
-//   - C1 DCS/SOS/PM/APC (0x90/0x98/0x9E/0x9F) body terminated by C1 ST, CAN, or SUB
+//   - C1 DCS/SOS/PM/APC (0x90/0x98/0x9E/0x9F) body terminated by C1 ST, CAN, or
+//     SUB
 //   - Standalone C1 controls (0x80..0x9F not listed above): single byte
 func escapeLength8Bit[T ~string | ~[]byte](input T) int {
 	if len(input) == 0 {
@@ -91,7 +90,7 @@ func escapeLength8Bit[T ~string | ~[]byte](input T) int {
 // Terminators: BEL (0x07) or C1 ST (0x9C).
 // CAN (0x18) and SUB (0x1A) cancel the control string.
 func oscLengthC1[T ~string | ~[]byte](input T) int {
-	for i := 0; i < len(input); i++ {
+	for i := range len(input) {
 		b := input[i]
 		if b == bell || b == stringTerminate {
 			return i + 1
@@ -108,7 +107,7 @@ func oscLengthC1[T ~string | ~[]byte](input T) int {
 // stSequenceLengthC1 parses DCS/SOS/PM/APC bodies that terminate with C1 ST
 // (0x9C), or are canceled by CAN/SUB.
 func stSequenceLengthC1[T ~string | ~[]byte](input T) int {
-	for i := 0; i < len(input); i++ {
+	for i := range len(input) {
 		b := input[i]
 		if b == cancel || b == substitute {
 			return i
