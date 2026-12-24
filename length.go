@@ -32,24 +32,21 @@ func EscapeLength[T ~string | ~[]byte | ~[]rune](input T) int {
 	rv := reflect.ValueOf(input)
 	rt := rv.Type()
 
-	switch rt.Kind() {
-	case reflect.String:
+	if rt.Kind() == reflect.String {
 		return escapeLength(rv.String())
-	case reflect.Slice:
-		if rt.Elem().Kind() == reflect.Uint8 {
-			dst := reflect.MakeSlice(reflect.TypeFor[[]byte](), rv.Len(), rv.Len())
-			reflect.Copy(dst, rv)
+	}
 
-			return escapeLength(dst.Interface().([]byte))
-		}
-
-		dst := reflect.MakeSlice(reflect.TypeFor[[]rune](), rv.Len(), rv.Len())
+	if rt.Elem().Kind() == reflect.Uint8 {
+		dst := reflect.MakeSlice(reflect.TypeFor[[]byte](), rv.Len(), rv.Len())
 		reflect.Copy(dst, rv)
 
-		return escapeLengthRune(dst.Interface().([]rune))
-	default:
-		return 0
+		return escapeLength(dst.Interface().([]byte))
 	}
+
+	dst := reflect.MakeSlice(reflect.TypeFor[[]rune](), rv.Len(), rv.Len())
+	reflect.Copy(dst, rv)
+
+	return escapeLengthRune(dst.Interface().([]rune))
 }
 
 // escapeLength returns the byte length of a valid 7-bit ANSI escape
